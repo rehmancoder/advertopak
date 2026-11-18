@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Brand tokens ─────────────────────────
+   Red  #ED1C24  – Adverto primary (from the current site / logo)
+   Ink  #120D0C  – Adverto secondary (near-black)
+   Paper #F4F3EF – off-white page ground
+------------------------------------------------------------------ */
+@theme {
+  --color-brand: #ed1c24;
+  --color-brand-dark: #c4121a;
+  --color-ink: #120d0c;
+  --color-ink-2: #1d1817;
+  --color-paper: #f4f3ef;
+  --color-muted: #5f5b58;
+  --color-line: #d9d6d0;
+
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-fast: marquee 24s linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-blink: blink 1.6s ease-in-out infinite;
+  --animate-kenburns: kenburns 22s ease-in-out infinite alternate;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.18) translate(-1.5%, -1%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-brand text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-5 md:px-8;
+  }
+  .accent {
+    @apply font-serif font-normal italic tracking-normal;
+  }
+  .h-section {
+    @apply text-[clamp(2.5rem,5vw,4.6rem)] leading-[0.98] font-semibold tracking-[-0.045em];
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 self-start rounded-full px-3.5 py-2 text-[13px] font-medium tracking-wide;
+  }
+  .btn {
+    @apply inline-flex min-h-[52px] items-center gap-2.5 rounded-full px-6 text-[15px] font-semibold transition-all duration-300 ease-out hover:-translate-y-0.5;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+  }
+}
+
+/* Preloader: hidden instantly on repeat visits */
+html.intro-seen #preloader {
+  display: none;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
