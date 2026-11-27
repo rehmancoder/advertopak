@@ -321,9 +321,10 @@ export const process = {
 };
 
 // TESTIMONIALS — PLACEHOLDERS. These are sample reviews for layout only.
-// While you run `npm run dev` they all show with a "Sample" tag, so you can see
-// the design. On the live site (production build) ONLY entries with
-// `approved: true` are shown, and the section is hidden if there are none.
+// While no review is approved, these samples show everywhere (dev, staging AND any
+// production build), each tagged "Sample", so the design can be shown to the client.
+// As soon as ONE entry has `approved: true`, only approved entries are shown and
+// the samples disappear automatically.
 //
 // To add a real review: replace the quote, name, role and project with what the
 // client actually said and approved, then set `approved: true`.

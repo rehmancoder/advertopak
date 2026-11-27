@@ -26,7 +26,7 @@ Fonts: Outfit (headings/body) + Instrument Serif italic (accent words), self-hos
 
 ## Before launch
 
-1. **Testimonials** — 3 draft quotes are in `lib/content.ts` (`testimonials`). The section stays hidden until a quote is approved by the real client: add their name/role and set `approved: true`.
+1. **Testimonials** — 5 placeholder reviews (tagged "Sample") are in `lib/content.ts` (`testimonials`) and show on every build while none is approved. Replace a placeholder with a real client quote, name and role and set `approved: true`; from then on only approved reviews show. **Replace them before the site goes live.**
 2. **Work photos** — projects use the 7 gallery photos from the current site. Replace each project's `images` list with its own event photos (put files in `public/work/`, then use `/work/your-photo.jpg`). Once the old WordPress site is switched off, set `WORK_LOCAL = true`.
 3. **Client logos** — files live in `public/clients/<slug>.png|svg`. Add a new client by dropping its logo in that folder and adding it to the `clients` list in `lib/content.ts`.
 4. **Confirm with the client:** Digital Screens text, Specialities text, Process steps, FAQ answers, stats.

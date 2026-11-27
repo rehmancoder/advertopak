@@ -1,8 +1,6 @@
 import { testimonials } from "@/lib/content";
 import { Eyebrow, Reveal, SplitReveal } from "./ui";
 
-const isDev = process.env.NODE_ENV === "development";
-
 function Stars({ rating }: { rating: number }) {
   return (
     <span className="flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
@@ -22,10 +20,10 @@ function Stars({ rating }: { rating: number }) {
 }
 
 export function Testimonials() {
-  // Live site: only client-approved reviews. Local dev: placeholders too, tagged "Sample",
-  // so the layout can be reviewed without sample text ever reaching the live site.
+  // Approved reviews only, once there is at least one. Until then the placeholders
+  // show (tagged "Sample") so the layout can be presented on staging.
   const approved = testimonials.filter((t) => t.approved);
-  const shown = approved.length > 0 ? approved : isDev ? testimonials : [];
+  const shown = approved.length > 0 ? approved : testimonials;
   if (shown.length === 0) return null;
 
   const loop = Array.from({ length: Math.max(2, Math.ceil(8 / shown.length)) }, () => shown).flat();
