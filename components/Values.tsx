@@ -1,4 +1,4 @@
-import { values } from "@/lib/content";
+import { values, valuesIntro } from "@/lib/content";
 import { Eyebrow, Reveal, SplitReveal } from "./ui";
 
 const icons: Record<(typeof values)[number]["icon"], React.ReactNode> = {
@@ -27,11 +27,11 @@ const icons: Record<(typeof values)[number]["icon"], React.ReactNode> = {
 
 export function Values() {
   return (
-    <section id="why" className="py-24 md:py-32">
+    <section id="why" className="pt-24 pb-12 md:pt-32 md:pb-16">
       <div className="container-x flex flex-col gap-14">
         <div className="flex max-w-[920px] flex-col gap-6">
-          <Reveal><Eyebrow>Why Adverto</Eyebrow></Reveal>
-          <SplitReveal className="h-section" text="Because your brand can't afford the" accent="wrong partner." />
+          <Reveal><Eyebrow>{valuesIntro.eyebrow}</Eyebrow></Reveal>
+          <SplitReveal className="h-section" text={valuesIntro.heading.text} accent={valuesIntro.heading.accent} />
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => (

@@ -19,7 +19,6 @@
 
   --animate-marquee: marquee 38s linear infinite;
   --animate-marquee-fast: marquee 24s linear infinite;
-  --animate-spin-slow: spin 18s linear infinite;
   --animate-blink: blink 1.6s ease-in-out infinite;
   --animate-kenburns: kenburns 22s ease-in-out infinite alternate;
 
@@ -72,11 +71,6 @@
     color: transparent;
     -webkit-text-stroke: 1px currentColor;
   }
-}
-
-/* Preloader: hidden instantly on repeat visits */
-html.intro-seen #preloader {
-  display: none;
 }
 
 /* Lenis smooth scroll */

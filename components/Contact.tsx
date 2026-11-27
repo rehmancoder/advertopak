@@ -90,7 +90,7 @@ export function Contact() {
                   <dd><a href={brand.landlineHref} className="text-white/85 hover:text-brand">{brand.landline}</a></dd>
                 </div>
                 <div className="col-span-2 flex flex-col gap-1.5">
-                  <dt className={lbl}>Studio</dt>
+                  <dt className={lbl}>Location</dt>
                   <dd>
                     <a href={brand.mapUrl} target="_blank" rel="noopener noreferrer" className="leading-relaxed text-white/85 hover:text-brand">
                       {brand.address}

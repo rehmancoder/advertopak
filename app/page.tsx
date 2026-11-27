@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { AfterSales } from "@/components/AfterSales";
 import { Clients } from "@/components/Clients";
 import { Contact } from "@/components/Contact";
 import { Faq } from "@/components/Faq";
@@ -6,7 +7,6 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
-import { Preloader } from "@/components/Preloader";
 import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
 import { Specialities } from "@/components/Specialities";
@@ -24,7 +24,6 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <Preloader />
       <SmoothScroll />
       <Navbar />
       <main id="main" className="overflow-x-clip">
@@ -32,10 +31,11 @@ export default function Home() {
         <About />
         <Clients />
         <Services />
-        <Work />
         <Specialities />
-        <Values />
+        <Work />
         <Process />
+        <Values />
+        <AfterSales />
         <Testimonials />
         <Faq />
         <Contact />

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { faqs } from "@/lib/content";
 import { ArrowRight, Eyebrow, Reveal, SplitReveal } from "./ui";
@@ -49,19 +49,18 @@ export function Faq() {
                       </motion.svg>
                     </button>
                   </h3>
-                  <AnimatePresence initial={false}>
-                    {on && (
-                      <motion.div
-                        id={`faq-${i}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
-                      >
-                        <p className="px-5 pb-5 text-[15px] leading-relaxed text-muted md:px-6 md:pr-16">{f.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* always in the HTML (so search engines can read every answer), collapsed when closed */}
+                  <motion.div
+                    id={`faq-${i}`}
+                    role="region"
+                    inert={!on}
+                    className="overflow-hidden"
+                    initial={false}
+                    animate={on ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
+                  >
+                    <p className="px-5 pb-5 text-[15px] leading-relaxed text-muted md:px-6 md:pr-16">{f.a}</p>
+                  </motion.div>
                 </div>
               </Reveal>
             );

@@ -13,11 +13,8 @@ const files = [
   },
 ];
 
-// Client logos from Wikimedia Commons (saved to /public/clients)
-const commons = (file) => `https://commons.wikimedia.org/wiki/Special:FilePath/${file}`;
+// Client logos to download into /public/clients (none at the moment: all logos are stored locally)
 const logos = [
-  { name: "pepsi.svg", url: commons("Pepsi_2023.svg") },
-  { name: "allied-bank.png", url: commons("Allied_Bank_Limited_logo_(2022).png") },
 ];
 const clientDir = join(process.cwd(), "public", "clients");
 await mkdir(clientDir, { recursive: true });

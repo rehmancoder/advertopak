@@ -28,8 +28,8 @@ Fonts: Outfit (headings/body) + Instrument Serif italic (accent words), self-hos
 
 1. **Testimonials** — 3 draft quotes are in `lib/content.ts` (`testimonials`). The section stays hidden until a quote is approved by the real client: add their name/role and set `approved: true`.
 2. **Work photos** — projects use the 7 gallery photos from the current site. Replace each project's `images` list with its own event photos (put files in `public/work/`, then use `/work/your-photo.jpg`). Once the old WordPress site is switched off, set `WORK_LOCAL = true`.
-3. **Client logos** — files live in `public/clients/<slug>.png|svg`. Pepsi and Allied Bank download automatically on first `npm run dev`.
-4. **Confirm with the client:** SMD Screens text, Specialities text, Process steps, FAQ answers, stats.
+3. **Client logos** — files live in `public/clients/<slug>.png|svg`. Add a new client by dropping its logo in that folder and adding it to the `clients` list in `lib/content.ts`.
+4. **Confirm with the client:** Digital Screens text, Specialities text, Process steps, FAQ answers, stats.
 5. **Contact form** opens WhatsApp with the enquiry pre-filled (no backend needed). For email delivery, connect an API route or a form service.
 
 ## Page sections

@@ -18,8 +18,8 @@ export function About() {
       <div className="container-x flex flex-col items-center gap-14 md:gap-16">
         {/* Heading */}
         <div className="flex max-w-[820px] flex-col items-center gap-6 text-center">
-          <Reveal><Eyebrow>About Us</Eyebrow></Reveal>
-          <SplitReveal className="h-section text-center" text="We don't sell you a stage and" accent="walk away." />
+          <Reveal><Eyebrow>{about.eyebrow}</Eyebrow></Reveal>
+          <SplitReveal className="h-section text-center" text={about.heading.text} accent={about.heading.accent} />
         </div>
 
         {/* Image · text + stats · image */}
@@ -57,14 +57,26 @@ export function About() {
 
             <div className="grid grid-cols-2 gap-3">
               {about.stats.map((s, i) => (
-                <Reveal key={s.label} delay={i * 0.08}>
-                  <div className="group flex min-h-[124px] flex-col justify-between gap-3 rounded-[20px] bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:bg-ink hover:text-white">
-                    <span className="text-[clamp(2rem,3vw,2.6rem)] leading-none font-semibold tracking-[-0.04em]">
-                      {s.prefix}
-                      <CountUp from={s.from} to={s.value} />
-                      <span className="text-brand">{s.suffix}</span>
+                <Reveal key={s.label} delay={i * 0.08} className={s.wide ? "col-span-2" : ""}>
+                  <div
+                    className={`group flex h-full min-h-[124px] flex-col justify-between gap-3 rounded-[20px] p-5 transition-all duration-500 hover:-translate-y-1 ${
+                      s.wide ? "bg-ink text-white hover:bg-brand" : "bg-white hover:bg-ink hover:text-white"
+                    }`}
+                  >
+                    <span className="text-[clamp(1.75rem,2.4vw,2.25rem)] leading-none font-semibold tracking-[-0.04em] whitespace-nowrap">
+                      {s.text ?? (
+                        <>
+                          {s.prefix}
+                          <CountUp from={s.from} to={s.value ?? 0} />
+                          <span className="text-brand transition-colors group-hover:text-current">{s.suffix}</span>
+                        </>
+                      )}
                     </span>
-                    <span className="text-[13px] text-muted transition-colors group-hover:text-white/70">{s.label}</span>
+                    <span
+                      className={`text-[13px] transition-colors ${s.wide ? "text-white/70" : "text-muted group-hover:text-white/70"}`}
+                    >
+                      {s.label}
+                    </span>
                   </div>
                 </Reveal>
               ))}
@@ -91,6 +103,27 @@ export function About() {
             </Reveal>
           </motion.div>
         </div>
+
+        {/* Founding story */}
+        <Reveal className="w-full">
+          <div className="grid w-full gap-8 rounded-[28px] bg-white p-8 md:grid-cols-[auto_1fr] md:items-center md:gap-14 md:p-12">
+            <div className="flex flex-col gap-3">
+              <span className="text-xs font-medium tracking-[0.12em] text-brand uppercase">{about.story.eyebrow}</span>
+              <span className="text-[clamp(3rem,6vw,5.5rem)] leading-none font-semibold tracking-[-0.05em] tabular-nums">
+                {about.story.date.split(".").map((part, i) => (
+                  <span key={i}>
+                    {i > 0 && <span className="text-brand">.</span>}
+                    {part}
+                  </span>
+                ))}
+              </span>
+              <span className="text-sm tracking-[0.18em] text-muted uppercase">{about.story.dateLabel}</span>
+            </div>
+            <p className="max-w-[640px] text-lg leading-relaxed text-muted md:border-l md:border-line md:pl-14 md:text-xl">
+              {about.story.body}
+            </p>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
