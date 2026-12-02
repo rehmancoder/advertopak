@@ -14,8 +14,15 @@
   --color-muted: #5f5b58;
   --color-line: #d9d6d0;
 
+  /* Body text, buttons, menus and labels */
+  /* Body / descriptive text, buttons, menus and labels */
   --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
+  /* Headings. Arial Black ships with Windows, macOS and iOS; elsewhere (e.g.
+     Android) the browser falls back to its heaviest system sans-serif. */
+  --font-display: "Arial Black", "Arial Bold", Gadget, Arial, sans-serif;
+  /* The red highlighted words inside headings */
+  --font-accent: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, sans-serif;
 
   --animate-marquee: marquee 38s linear infinite;
   --animate-marquee-fast: marquee 24s linear infinite;
@@ -55,11 +62,16 @@
   .container-x {
     @apply mx-auto w-full max-w-[1320px] px-5 md:px-8;
   }
+  /* Heading text: Arial Black (one weight only, 900) */
+  .heading {
+    @apply font-display font-black;
+  }
+  /* Red highlighted words: Bricolage Grotesque */
   .accent {
-    @apply font-serif font-normal italic tracking-normal;
+    @apply font-accent font-extrabold tracking-[-0.03em] not-italic;
   }
   .h-section {
-    @apply text-[clamp(2.5rem,5vw,4.6rem)] leading-[0.98] font-semibold tracking-[-0.045em];
+    @apply font-display font-black text-[clamp(2.3rem,4.6vw,4.3rem)] leading-[1.02] tracking-[-0.04em];
   }
   .eyebrow {
     @apply inline-flex items-center gap-2 self-start rounded-full px-3.5 py-2 text-[13px] font-medium tracking-wide;

@@ -129,7 +129,7 @@ function Gallery({ project, onClose }: { project: Project; onClose: () => void }
         >
           <div className="flex flex-col gap-1">
             <span className="text-xs font-medium tracking-wider text-white/55 uppercase">{label[project.category]}</span>
-            <h3 className="text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{project.client}</h3>
+            <h3 className="heading text-2xl tracking-[-0.03em] md:text-3xl">{project.client}</h3>
             <p className="text-white/70">{project.project}</p>
           </div>
 

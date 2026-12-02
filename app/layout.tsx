@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/outfit";
+import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 import { brand, faqs, services, siteUrl } from "@/lib/content";
 
-const title = "Event Management & Branding Agency in Lahore | Adverto Pakistan";
+// Kept to ~60 characters so Google shows it in full.
+const title = "Event Management Agency in Pakistan, Based in Lahore | Adverto";
 // Kept under ~160 characters so Google shows it in full.
 const description =
-  "Lahore event management, branding & production agency since 2016. Corporate events, brand activations, in-house printing, OOH and LED screens across Pakistan.";
+  "Lahore-based event management, branding & production agency serving all of Pakistan since 2016. Corporate events, activations, printing, OOH and LED screens.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -16,16 +18,18 @@ export const metadata: Metadata = {
   description,
   applicationName: brand.name,
   keywords: [
-    "event management Lahore",
-    "event management company in Lahore",
     "event management company Pakistan",
+    "event management company in Lahore",
+    "event management Lahore",
+    "branding agency Pakistan",
     "branding agency Lahore",
     "brand activation agency Pakistan",
+    "corporate events Pakistan",
     "corporate events Lahore",
-    "printing and production Lahore",
+    "printing and production Pakistan",
     "OOH advertising Pakistan",
-    "LED screens for events Lahore",
-    "exhibition stalls Lahore",
+    "LED screens for events Pakistan",
+    "exhibition stalls Pakistan",
   ],
   alternates: { canonical: "/" },
   robots: {

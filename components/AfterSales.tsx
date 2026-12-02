@@ -88,7 +88,7 @@ export function AfterSales() {
                     </span>
                     <span className="text-sm font-medium text-white/40">0{i + 1}</span>
                   </div>
-                  <h3 className="mt-10 text-xl leading-tight font-semibold tracking-[-0.02em]">{item.title}</h3>
+                  <h3 className="heading mt-10 text-xl leading-tight tracking-[-0.02em]">{item.title}</h3>
                   <p className="text-[15px] leading-relaxed text-white/70">{item.body}</p>
                 </article>
               </Reveal>

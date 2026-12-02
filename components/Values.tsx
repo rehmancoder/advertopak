@@ -45,7 +45,7 @@ export function Values() {
                     </svg>
                   </span>
                 </div>
-                <h3 className="mt-auto text-2xl leading-tight font-semibold tracking-[-0.03em]">{v.title}</h3>
+                <h3 className="heading mt-auto text-2xl leading-tight tracking-[-0.03em]">{v.title}</h3>
                 <p className="text-[15px] leading-relaxed opacity-75">{v.body}</p>
               </article>
             </Reveal>

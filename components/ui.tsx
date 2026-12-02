@@ -116,10 +116,12 @@ export function CountUp({ from = 0, to, className }: { from?: number; to: number
   const reduce = useReducedMotion();
   const [val, setVal] = useState(from);
 
+  // Server and first client render both show `from`, so hydration always matches.
+  // With reduced motion the number jumps straight to `to` instead of counting.
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (!inView) return;
     const controls = animate(from, to, {
-      duration: 2,
+      duration: reduce ? 0 : 2,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => setVal(Math.round(v)),
     });
@@ -128,7 +130,7 @@ export function CountUp({ from = 0, to, className }: { from?: number; to: number
 
   return (
     <span ref={ref} className={className}>
-      {reduce ? to : val}
+      {val}
     </span>
   );
 }

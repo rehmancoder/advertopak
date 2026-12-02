@@ -140,8 +140,8 @@ export function Services() {
                   style={{ width: cardW }}
                   className={`shrink-0 rounded-[28px] bg-ink-2 p-2.5 ring-1 ring-white/10 ${on ? "" : "cursor-pointer"}`}
                 >
-                  <div className="grid h-full gap-2.5 md:grid-cols-[1fr_1.05fr]">
-                    <div className="relative h-[240px] overflow-hidden rounded-[22px] md:h-[440px]">
+                  <div className="grid h-full grid-rows-[auto_1fr] gap-2.5 md:grid-cols-[1fr_1.05fr] md:grid-rows-none">
+                    <div className="relative h-[300px] overflow-hidden rounded-[22px] md:h-auto md:min-h-[440px]">
                       <Image
                         src={s.image}
                         alt={s.alt}
@@ -155,14 +155,20 @@ export function Services() {
                       </span>
                     </div>
 
-                    <div className="flex flex-col gap-5 p-4 md:p-7">
-                      <h3 className="text-[clamp(1.8rem,2.8vw,2.6rem)] leading-[1.05] font-semibold tracking-[-0.035em]">
-                        {s.name}
-                      </h3>
+                    <div className="flex flex-col gap-4 px-3 pt-3 pb-3 md:gap-5 md:p-7">
+                      <div className="flex flex-col gap-1.5 md:gap-2.5">
+                        <h3 className="heading text-[1.6rem] leading-[1.05] tracking-[-0.03em] md:text-[clamp(1.7rem,2.5vw,2.3rem)]">
+                          {s.name}
+                        </h3>
+                        <p className="text-[17px] leading-snug font-medium text-white md:text-xl">{s.tagline}</p>
+                      </div>
                       <p className="text-[15px] leading-relaxed text-white/70 md:text-base">{s.desc}</p>
-                      <ul className="flex flex-wrap gap-2">
+                      <ul className="flex flex-wrap gap-1.5 md:gap-2">
                         {s.items.map((it) => (
-                          <li key={it} className="rounded-full px-3 py-1.5 text-[13px] text-white/85 ring-1 ring-white/20">
+                          <li
+                            key={it}
+                            className="rounded-full px-2.5 py-1 text-xs text-white/85 ring-1 ring-white/20 md:px-3 md:py-1.5 md:text-[13px]"
+                          >
                             {it}
                           </li>
                         ))}

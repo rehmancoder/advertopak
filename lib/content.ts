@@ -27,8 +27,26 @@ export const brand = {
   cellHref: "tel:+923314366505",
   landline: "+92 42 36620413",
   landlineHref: "tel:+924236620413",
-  address: "2nd Floor, Plaza No.32, Sector CCA Commercial Area, Phase 4, DHA Lahore, Lahore, Pakistan, 54000",
+  // Head office map link, also given to Google in the site's structured data.
   mapUrl: "https://maps.google.com/?q=Plaza+No.32+Sector+CCA+Phase+4+DHA+Lahore",
+  // Shown in the Contact section; each address opens in Google Maps.
+  locations: [
+    {
+      name: "Head Office",
+      address: "2nd Floor, Plaza No. 32, Sector CCA, Phase 4, Commercial Area, DHA, Lahore.",
+      mapUrl: "https://maps.google.com/?q=Plaza+No.32+Sector+CCA+Phase+4+DHA+Lahore",
+    },
+    {
+      name: "Printing Unit",
+      address: "Imtiaz Plaza, Unit 1 & 2, Street 7, Cavalry Ground, Lahore Cantt, Lahore.",
+      mapUrl: "https://maps.google.com/?q=Imtiaz+Plaza+Street+7+Cavalry+Ground+Lahore+Cantt",
+    },
+    {
+      name: "Production Unit",
+      address: "Bedian Road, Lahore.",
+      mapUrl: "https://maps.google.com/?q=Bedian+Road+Lahore",
+    },
+  ],
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/advertopakistan" },
     { label: "Facebook", href: "https://www.facebook.com/share/1UifB1wtks/" },
@@ -42,44 +60,76 @@ export const waLink = (text?: string) =>
 export const nav = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
+  { label: "Our Reach", href: "#reach" },
   { label: "About", href: "#about" },
   { label: "FAQ", href: "#faq" },
 ];
 
 export const hero = {
-  image: unsplash("1540039155733-5bb30b53aa14"),
-  imageAlt: "Crowd facing a brightly lit event stage",
-  // The page's main heading (H1) for search engines, shown as the small pill at the top of the hero.
-  h1: "Event Management, Branding & Production Agency in Lahore",
-  // Each entry is one line of the headline; `accent` is set in red italics.
+  // Background photos. With more than one, they fade from one to the next.
+  // `focus` is the part of the photo to keep in view when the hero is narrower
+  // than the photo (phones): "72% 50%" = towards the right, vertically centred.
+  slides: [
+    {
+      src: "/hero/hero-1.jpg",
+      alt: "Audience watching a panel discussion on a conference stage with a large LED backdrop",
+      focus: "76% 50%",
+    },
+    {
+      src: "/hero/hero-2.jpg",
+      alt: "Ballroom set for a gala dinner, with chandeliers, floral centrepieces and a stage",
+      // left of centre on phones, so the red headline isn't over the red stage wall
+      focus: "38% 50%",
+    },
+    { src: "/hero/hero-3.jpg", alt: "Speaker presenting on a lit stage to a full corporate audience", focus: "70% 50%" },
+  ] as { src: string; alt: string; focus?: string }[],
+  /** How long each background photo stays on screen, in milliseconds. */
+  slideInterval: 6000,
+  // Small pill at the top of the hero.
+  badge: "Since 2016 · Serving Nationwide",
+  // The big headline, also the page's main heading (H1). Each entry is one line;
+  // `accent` is set in red italics.
   headline: [{ text: "Making brands" }, { text: "", accent: "unforgettable." }] as { text: string; accent?: string }[],
   intro:
     "A strategic event, branding and production partner. We start with your business goal, then work out how we get you there.",
 };
 
 /**
- * Client logos. Drop each logo into /public/clients/<slug>.svg (or .png) and
- * it's picked up automatically. `remote` is a fallback used until then.
- * A client with no logo file shows its name as text, so nothing breaks.
+ * Client logos for the "Brands we've staged moments for" strip. Each logo is
+ * /public/clients/<slug>.png (transparent background). `remote` is an optional
+ * fallback URL. A client with no logo file shows its name as text instead.
  */
-const commons = (file: string) => `https://commons.wikimedia.org/wiki/Special:FilePath/${file}`;
 
 // `ratio` = logo width ÷ height. It's used to give every logo the same visual
 // weight (wide logos get shorter, tall logos get taller).
-export const clients: { name: string; slug: string; ratio: number; remote?: string }[] = [
-  { name: "Pepsi", slug: "pepsi", ratio: 3.28 },
-  { name: "Nestlé", slug: "nestle", ratio: 3.64 },
-  { name: "Coca-Cola", slug: "coca-cola", ratio: 3.08, remote: commons("Coca-Cola_logo.svg") },
-  { name: "Outfitters", slug: "outfitters", ratio: 2.73 },
-  { name: "Bareeze", slug: "bareeze", ratio: 3.65 },
+// `ext` is the logo file's extension in /public/clients when it isn't .png.
+export const clients: { name: string; slug: string; ratio: number; ext?: "svg"; remote?: string }[] = [
+  { name: "Allied Bank", slug: "allied-bank", ratio: 1.20 },
+  { name: "Star Marketing", slug: "star-marketing", ratio: 2.63 },
+  { name: "Bullseye Communications", slug: "bullseye", ratio: 2.63 },
+  { name: "Activ8", slug: "activ8", ratio: 2.69 },
+  { name: "KlockWork", slug: "klockwork", ratio: 0.98 },
+  { name: "DGS", slug: "dgs", ratio: 1.47 },
+  { name: "Hopscotch", slug: "hopscotch", ratio: 5.91 },
+  { name: "Primary & Secondary Healthcare Department, Punjab", slug: "phsd-punjab", ratio: 1.81 },
   { name: "DHA Lahore", slug: "dha-lahore", ratio: 0.96 },
-  { name: "Paragon City", slug: "paragon-city", ratio: 1.86 },
+  { name: "E (brand name to confirm)", slug: "e-logo", ratio: 1.00 },
+  { name: "Hyde Park", slug: "hyde-park", ratio: 1.57 },
+  { name: "Outfitters", slug: "outfitters", ratio: 2.73 },
+  { name: "Getz Pharma", slug: "getz-pharma", ratio: 2.56 },
+  { name: "Himont Group", slug: "himont", ratio: 0.82 },
+  { name: "Dairy and Rural Development Foundation", slug: "drdf", ratio: 1.80 },
+  { name: "GO", slug: "go", ratio: 1.63 },
   { name: "University of Lahore", slug: "university-of-lahore", ratio: 3.33 },
-  { name: "Servaid", slug: "servaid", ratio: 5.73 },
+  { name: "Yashfeen Education System", slug: "yashfeen", ratio: 2.38 },
   { name: "Lahore Arts Council", slug: "lahore-arts-council", ratio: 0.54 },
+  { name: "Lahore College for Women University", slug: "lcwu", ratio: 4.21 },
+  { name: "Bareeze", slug: "bareeze", ratio: 3.65 },
+  { name: "Paragon City", slug: "paragon-city", ratio: 1.86 },
+  { name: "Servaid", slug: "servaid", ratio: 5.73 },
   { name: "Beaconhouse", slug: "beaconhouse", ratio: 1.16 },
   { name: "Allied School", slug: "allied-school", ratio: 0.84 },
+  { name: "Mehran Plastic", slug: "mehran-plastic", ratio: 2.84 },
 ];
 
 /** Size that gives each logo roughly the same visual area. */
@@ -94,29 +144,39 @@ export function logoSize(ratio: number, area = 7000) {
 }
 
 export const about = {
-  image: "/brand/adverto-event.jpg",
-  imageRemote: "https://advertopakistan.com/wp-content/uploads/2026/07/2150063134-1024x683.jpg",
-  imageAlt: "An event produced by Adverto Pakistan",
-  sideImage: unsplash("1561489422-45de3d015e3e"),
-  sideImageAlt: "Two team members discussing an event plan",
+  image: "/brand/who-we-are.jpg",
+  imageAlt: "Guests at a corporate event with an interactive display stand and a lit stage",
+  sideImage: "/brand/who-we-are-pakistan.jpg",
+  sideImageAlt:
+    "Pakistan's landmarks: Mazar-e-Quaid in Karachi, Badshahi Mosque, Minar-e-Pakistan, Faisal Mosque, and a fort and tomb below the northern mountains",
   eyebrow: "Who We Are",
-  heading: { text: "We turn business goals into memorable", accent: "brand experiences." },
+  heading: { text: "Precision in every", accent: "brand moment." },
   paragraphs: [
-    "Adverto is a Lahore-based strategic event management, branding and production agency. We don't sell you a stage and walk away. We embed ourselves in your brief, own the creative direction, produce everything in-house, and run the ground operation ourselves — from first concept to last guest.",
-    "From corporate events and brand activations to branding, in-house printing, OOH advertising, custom giveaways, and display solutions, Adverto Pakistan delivers end-to-end creative and production services for brands across the country.",
+    "Adverto Pakistan is a creative and production house with a footprint across the whole country. We don’t hand you a stage and walk away. We work from your brief, lead the creative direction, produce in-house and run operations on the ground, from the first idea to the last guest, in any city.",
+    "We bring corporate events, marathons, brand activations, branding, in-house printing, OOH advertising, custom giveaways and digital screen installation together under one roof. Wherever your audience is in Pakistan, we’re already there.",
   ],
   // `value` counts up when scrolled into view; `text` is shown as-is.
+  // `suffix` is set in red right after the number; `after` follows it in the normal colour.
   // `wide` makes the tile span the full width.
   stats: [
-    { prefix: "Since ", value: 2016, from: 1990, label: "Delivering excellence", wide: true },
-    { value: 100, from: 0, suffix: "%", label: "In-house printing & production" },
-    { text: "One team", label: "Vision to reality" },
-  ] as { prefix?: string; value?: number; from?: number; suffix?: string; text?: string; label: string; wide?: boolean }[],
+    { prefix: "Since ", value: 2016, from: 1990, label: "Nearly a decade of delivery", wide: true },
+    { text: "Pakistan-Wide", label: "Teams ready in every city" },
+    { value: 100, from: 0, suffix: "%", after: "In-House", label: "Printing and production" },
+  ] as {
+    prefix?: string;
+    value?: number;
+    from?: number;
+    suffix?: string;
+    after?: string;
+    text?: string;
+    label: string;
+    wide?: boolean;
+  }[],
   story: {
     eyebrow: "Where Vision Meets Execution",
     date: "03.03.2016",
     dateLabel: "Founded",
-    body: "What started as a small execution team on 3rd March 2016 has grown into a full-service event, branding and production partner trusted by Pakistan's most demanding brands — without ever outsourcing the parts that matter.",
+    body: "Founded on 3 March 2016, Adverto Pakistan has developed into a full-service event, branding and production partner serving organizations across the country. We bring creative direction, planning, production and on-ground delivery together under one roof, helping brands create consistent experiences at every stage of a project. Trusted by Pakistan’s most demanding brands, we maintain direct oversight of the work that matters, supporting reliable quality, clear coordination and dependable delivery while keeping our core capabilities in-house.",
   },
 };
 
@@ -124,51 +184,56 @@ export const services = [
   {
     tab: "Events",
     name: "Events",
-    desc: "End-to-end event execution, from theme and stage design to on-ground operations, so your brand shows up exactly as planned.",
-    items: ["Corporate events", "Brand activations", "Award nights", "Trade shows", "Road shows", "Fashion shows", "Career fairs"],
-    image: unsplash("1540575467063-178a50c2df87"),
-    alt: "Audience seated at a corporate conference",
+    tagline: "Experiences built around your business goals.",
+    desc: "We plan and run corporate events, brand activations, product launches, galas and expos. We handle the whole event: concept and theme, stage and set design, sound, lighting and visuals, guest flow, and on-ground management.",
+    items: ["Corporate events", "Brand activations", "Product launches", "Galas", "Expos", "Stage & set design", "On-ground management"],
+    image: "/services/events-stage.jpg",
+    alt: "Speaker at a podium on a conference stage with a large LED screen and coloured light beams",
   },
   {
     tab: "Branding & Creative",
     name: "Branding & Creative",
-    desc: "The full visual environment of your event, from the first concept and stage design to the final printed detail.",
-    items: ["Event themes", "Stage design", "Backdrops", "Event identity", "Signage & wayfinding"],
-    image: unsplash("1618861297248-3438b3d9aae9"),
-    alt: "Stage washed in red light",
+    tagline: "A brand that looks the same everywhere it appears.",
+    desc: "We develop and manage your brand's visual presence, from the first concept to the last printed detail. This covers creative direction, event and campaign identity, signage and brand collateral, with every piece working together.",
+    items: ["Creative direction", "Event identity", "Campaign identity", "Signage", "Brand collateral"],
+    image: "/services/branding-backdrop.jpg",
+    alt: "Branded event backdrop with sponsor logos, red 3D circles and a red carpet",
   },
   {
     tab: "Printing",
     name: "Printing & Production",
-    desc: "In-house flex, offset, vinyl and large-format printing, quality-controlled from design to delivery, with no third-party markup.",
-    items: ["Flex", "Offset", "Vinyl", "Large-format", "Quality-checked in-house"],
-    image: unsplash("1693031630369-bd429a57f115"),
-    alt: "Large-format printer producing a banner",
+    tagline: "Your quality standards, kept in-house.",
+    desc: "Our own printing and production units handle flex, offset, vinyl and large-format printing. Controlling the process from design to delivery means consistent quality, faster turnaround and better value.",
+    items: ["Flex", "Offset", "Vinyl", "Large-format", "In-house production units"],
+    image: "/services/printing-press.jpg",
+    alt: "Print operator checking freshly printed large-format sheets in a production unit",
   },
   {
     tab: "OOH",
     name: "OOH Advertising",
-    desc: "Out-of-home advertising and installation across Pakistan, from billboards and streamers to complete shop branding.",
-    items: ["Billboards", "Streamers", "Shop branding", "Installation crews", "Nationwide reach"],
-    image: unsplash("1635873432087-50eba4c4392d"),
-    alt: "Illuminated billboard at night",
+    tagline: "Visibility across Pakistan.",
+    desc: "We plan, produce and install out-of-home advertising, including billboards, signage and outdoor branding. Our installation and maintenance teams work in cities across the country.",
+    items: ["Billboards", "Signage", "Outdoor branding", "Installation & maintenance", "Teams across Pakistan"],
+    image: "/services/ooh-highway.jpg",
+    alt: "Billboards on both sides of a motorway with traffic",
   },
   {
     tab: "Giveaways",
     name: "Giveaways",
-    desc: "Customised branded giveaways, corporate gifts and promotional merchandise that people actually keep.",
-    items: ["Corporate gifts", "Branded merchandise", "Event giveaways", "Promotional items"],
-    image: unsplash("1635166304779-8ebcfe8e57bd"),
-    alt: "White gift box tied with a red ribbon",
+    tagline: "Gifts people actually keep.",
+    desc: "We supply custom branded giveaways, corporate gifts and promotional merchandise for events, campaigns, employee gifting and client appreciation, designed and produced to match your brand.",
+    items: ["Branded giveaways", "Corporate gifts", "Promotional merchandise", "Employee gifting", "Client appreciation"],
+    image: "/services/giveaways-merch.jpg",
+    alt: "Blank merchandise ready for branding: cap, mugs, hoodie, card, tote bag, hard hat, tape, keyring and bottle",
   },
   {
     tab: "Digital Screens",
     name: "Digital Screens",
-    // NEW SERVICE — confirm the details below with the client.
-    desc: "Bright, high-resolution digital LED screens for stages, activations and outdoor advertising, supplied, installed and run by our own crew.",
-    items: ["Stage LED walls", "Indoor & outdoor screens", "Event rentals", "Live feeds & playback", "On-site technical crew"],
-    image: unsplash("1459749411175-04bf5292ceea"),
-    alt: "Concert stage lit by large LED screens",
+    tagline: "Content that moves, on screens built for impact.",
+    desc: "We supply and install SMD LED screens and digital display systems for events, expos, activations, retail spaces and corporate venues. We also build exhibition stalls, kiosks and stands that carry your brand wherever it needs to be seen. We manage setup, operation and dismantling.",
+    items: ["SMD LED screens", "Digital displays", "Exhibition stalls", "Kiosks & stands", "Setup, operation & dismantling"],
+    image: "/services/digital-screens-street.jpg",
+    alt: "Row of illuminated roadside digital display screens showing ads",
   },
 ];
 
@@ -225,22 +290,38 @@ export const work: { client: string; project: string; category: CategoryId; imag
 ];
 
 // Specialities — stock photos; confirm the descriptions with the client.
-export const specialities = [
+export const specialities: {
+  title: string;
+  tagline: string;
+  desc: string;
+  points: string[];
+  image: string;
+  alt: string;
+  /** CSS object-position for the photo crop, e.g. "50% 100%" to keep the bottom. */
+  imagePosition?: string;
+  /** Darker shade behind the text, for bright photos. */
+  darkOverlay?: boolean;
+}[] = [
   {
     title: "Marathons",
     tagline: "Race-day logistics, start to finish.",
     desc: "From start and finish arches to route branding, kit distribution and the podium, we run the event so your runners can run the race.",
     points: ["Start & finish arches", "Route branding", "Bib & kit distribution", "Hydration points", "Podium & prizes"],
-    image: "https://unsplash.com/photos/Z-GDQeDaSB4/download?w=1600",
-    alt: "Runners surging down a city street at a marathon",
+    image: "/specialities/marathons.jpg",
+    // Bright artwork: crop towards the runners and use a darker shade behind the text.
+    imagePosition: "50% 100%",
+    darkOverlay: true,
+    alt: "Runners with race bibs on a Lahore road, with Minar-e-Pakistan and the Lahore Fort skyline behind them",
   },
   {
     title: "Corporate & Annual Dinners",
     tagline: "Evenings your people remember.",
     desc: "Themed décor, stage, lighting, entertainment and award segments, planned around your guest list and run to the minute.",
     points: ["Theme & décor", "Stage, sound & lighting", "Award segments", "Entertainment", "Guest management"],
-    image: unsplash("1519167758481-83f550bb49b3"),
-    alt: "Formal dinner tables set for a corporate evening",
+    image: "/specialities/corporate-dinners.jpg",
+    alt: "Ballroom set for a corporate dinner, with round tables, floral centrepieces, a podium and a large screen on stage",
+    // Bright screen in the photo: darker shade behind the text keeps it readable.
+    darkOverlay: true,
   },
   {
     title: "Conferences",
@@ -311,82 +392,110 @@ export const afterSales = {
 export const process = {
   image: unsplash("1576514129883-2f1d47a65da6"),
   imageAlt: "Empty stage under spotlights before a show",
+  eyebrow: "Nationwide Reach",
+  heading: { text: "Wherever you need us,", accent: "we show up." },
+  intro: "One partner, every city. Our teams are ready to go wherever your brand needs to be.",
   steps: [
-    { title: "Brief & goals", body: "We learn what the event must achieve, for whom, and by when." },
-    { title: "Concept & design", body: "Theme, stage, visual environment and 3D previews for your approval." },
-    { title: "In-house production", body: "Printing, fabrication and giveaways made and quality-checked by us." },
-    { title: "On-ground execution", body: "Setup, crew, show-calling and live operations on the day." },
-    { title: "Wrap & report", body: "Teardown, photos, video and a recap you can share internally." },
+    { title: "Events & Marathons", body: "Execution teams sent to any city for activations, expos, galas and race days." },
+    { title: "Branding & Creative", body: "Brand environments built to your specification at any venue." },
+    { title: "Printing & Production", body: "Printed in-house, then shipped and installed across the country." },
+    {
+      title: "Digital Screen Installation",
+      body: "SMD LED screens, digital displays, stands and kiosks delivered, installed and ready to run.",
+    },
   ],
 };
 
-// TESTIMONIALS — PLACEHOLDERS. These are sample reviews for layout only.
-// While no review is approved, these samples show everywhere (dev, staging AND any
-// production build), each tagged "Sample", so the design can be shown to the client.
-// As soon as ONE entry has `approved: true`, only approved entries are shown and
-// the samples disappear automatically.
-//
-// To add a real review: replace the quote, name, role and project with what the
-// client actually said and approved, then set `approved: true`.
+// TESTIMONIALS — client reviews shown in the scrolling testimonial strip.
+// Each card shows the brand's logo (from /public/clients) and name only.
+// Set `approved: false` to hide a review without deleting it.
 export const testimonials: {
   quote: string;
+  /** Brand name shown on the card. */
   name: string;
-  role: string;
-  project: string;
+  /** Brand logo, from /public/clients. */
+  logo: string;
   rating: number;
   approved: boolean;
 }[] = [
   {
     quote:
-      "Sample review: the team handled our event end to end, from stage and branding to the last guest leaving. Everything ran on schedule.",
-    name: "Client Name",
-    role: "Designation, Company",
-    project: "Corporate Event",
+      "Professional, organised and easy to work with. The team handled everything from planning to execution, making the entire process straightforward for us.",
+    name: "Nestlé",
+    logo: "/clients/nestle.png",
     rating: 5,
-    approved: false,
+    approved: true,
   },
   {
     quote:
-      "Sample review: design, printing and execution all sat with one team. One point of contact, no supplier chasing, and a great finish on every print.",
-    name: "Client Name",
-    role: "Designation, Company",
-    project: "Brand Activation",
+      "Adverto understood our brand aesthetic and translated it well into the physical experience. The execution was clean, modern and consistent with our vision.",
+    name: "Outfitters",
+    logo: "/clients/outfitters.png",
     rating: 5,
-    approved: false,
+    approved: true,
   },
   {
     quote:
-      "Sample review: our exhibition stall was built and branded on a tight deadline, and they understood the brief straight away.",
-    name: "Client Name",
-    role: "Designation, Company",
-    project: "Exhibition Stall",
+      "What we appreciated most was their attention to detail. The quality of the branding and production reflected exactly what we were looking for.",
+    name: "Bareeze",
+    logo: "/clients/bareeze.png",
     rating: 5,
-    approved: false,
+    approved: true,
   },
   {
     quote:
-      "Sample review: the LED screens, stage and sound were set up and run by their own crew, so we could focus on our guests.",
-    name: "Client Name",
-    role: "Designation, Company",
-    project: "Conference",
+      "A dependable team with a professional approach. Their coordination, production quality and timely execution made working with them a positive experience.",
+    name: "DHA Lahore",
+    logo: "/clients/dha-lahore.png",
     rating: 5,
-    approved: false,
+    approved: true,
   },
   {
     quote:
-      "Sample review: when a banner was damaged after the event, they replaced it within a day without us having to re-brief anything.",
-    name: "Client Name",
-    role: "Designation, Company",
-    project: "After-Sales Support",
+      "The team was responsive throughout the project and understood our requirements well. They made the entire process smooth and hassle-free.",
+    name: "Paragon City",
+    logo: "/clients/paragon-city.png",
     rating: 5,
-    approved: false,
+    approved: true,
+  },
+  {
+    quote:
+      "From event arrangements to technical coordination, the team managed everything professionally. Their support made a real difference in the overall experience.",
+    name: "University of Lahore",
+    logo: "/clients/university-of-lahore.png",
+    rating: 5,
+    approved: true,
+  },
+  {
+    quote:
+      "Good communication, consistent quality and timely delivery. Adverto made it easy for us to manage our branding requirements.",
+    name: "Servaid",
+    logo: "/clients/servaid.png",
+    rating: 5,
+    approved: true,
+  },
+  {
+    quote:
+      "The team showed a good understanding of our creative requirements. Their stage setup, lighting and visual arrangements complemented the event beautifully.",
+    name: "Lahore Arts Council",
+    logo: "/clients/lahore-arts-council.png",
+    rating: 5,
+    approved: true,
+  },
+  {
+    quote:
+      "A well-coordinated and supportive team. They handled the event arrangements efficiently and paid attention to the small details that matter.",
+    name: "Beaconhouse",
+    logo: "/clients/beaconhouse.png",
+    rating: 5,
+    approved: true,
   },
 ];
 
 export const faqs = [
   {
     q: "What services does Adverto Pakistan offer?",
-    a: "We are a full-service event management, branding and production agency in Lahore. We plan and run corporate events, brand activations, conferences, annual dinners and marathons, and handle branding and creative, in-house printing and production, OOH advertising, digital LED screens and custom giveaways.",
+    a: "We are a full-service event management, branding and production agency working across Pakistan. We plan and run corporate events, brand activations, conferences, annual dinners and marathons, and handle branding and creative, in-house printing and production, OOH advertising, digital LED screens and custom giveaways.",
   },
   {
     q: "Do you provide LED and digital screens for events?",
@@ -416,6 +525,10 @@ export const faqs = [
 
 export const contact = {
   image: unsplash("1470229722913-7c0e2dbbafd3"),
+  // Formspree form ID: the part after /f/ in your form's endpoint, e.g. "xyzabcde"
+  // for https://formspree.io/f/xyzabcde. While this is empty, the form opens
+  // WhatsApp with the enquiry instead.
+  formspreeId: "xnpdeodd",
   serviceOptions: [
     "Events",
     "Branding & Creative",

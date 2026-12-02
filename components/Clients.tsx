@@ -8,14 +8,12 @@ type Client = (typeof clients)[number];
 
 /**
  * One client logo: black & white by default, real colours on hover.
- * Tries /clients/<slug>.svg, then .png, then the remote fallback, then
- * shows the client's name as text.
+ * Tries /clients/<slug>.png (or the `ext` given), then the remote fallback,
+ * then shows the client's name as text.
  */
 function ClientLogo({ client }: { client: Client }) {
   const size = logoSize(client.ratio);
-  const sources = [`/clients/${client.slug}.png`, `/clients/${client.slug}.svg`, client.remote].filter(
-    Boolean,
-  ) as string[];
+  const sources = [`/clients/${client.slug}.${client.ext ?? "png"}`, client.remote].filter(Boolean) as string[];
   const [i, setI] = useState(0);
   const ref = useRef<HTMLImageElement>(null);
 

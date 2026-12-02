@@ -20,10 +20,7 @@ function Stars({ rating }: { rating: number }) {
 }
 
 export function Testimonials() {
-  // Approved reviews only, once there is at least one. Until then the placeholders
-  // show (tagged "Sample") so the layout can be presented on staging.
-  const approved = testimonials.filter((t) => t.approved);
-  const shown = approved.length > 0 ? approved : testimonials;
+  const shown = testimonials.filter((t) => t.approved);
   if (shown.length === 0) return null;
 
   const loop = Array.from({ length: Math.max(2, Math.ceil(8 / shown.length)) }, () => shown).flat();
@@ -50,30 +47,17 @@ export function Testimonials() {
             >
               <div className="flex items-center justify-between gap-3">
                 <Stars rating={t.rating} />
-                {t.approved ? (
-                  <span className="rounded-full bg-paper px-3 py-1 text-xs font-medium text-muted">{t.project}</span>
-                ) : (
-                  <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold tracking-wide text-brand uppercase">
-                    Sample · {t.project}
-                  </span>
-                )}
+                <svg viewBox="0 0 24 24" className="h-8 w-8 text-brand" fill="currentColor" aria-hidden="true">
+                  <path d="M4 18v-5.5C4 8.4 6.2 6 10 5.5v2.6C8.2 8.6 7.3 9.9 7.2 12H10v6H4zm10 0v-5.5C14 8.4 16.2 6 20 5.5v2.6c-1.8.5-2.7 1.8-2.8 3.9H20v6h-6z" />
+                </svg>
               </div>
-              <svg viewBox="0 0 24 24" className="h-8 w-8 text-brand" fill="currentColor" aria-hidden="true">
-                <path d="M4 18v-5.5C4 8.4 6.2 6 10 5.5v2.6C8.2 8.6 7.3 9.9 7.2 12H10v6H4zm10 0v-5.5C14 8.4 16.2 6 20 5.5v2.6c-1.8.5-2.7 1.8-2.8 3.9H20v6h-6z" />
-              </svg>
               <blockquote className="text-lg leading-relaxed tracking-[-0.01em]">{t.quote}</blockquote>
-              <div className="mt-auto flex items-center gap-3.5 border-t border-line pt-6">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink font-semibold text-white">
-                  {t.name
-                    .split(" ")
-                    .map((w) => w.charAt(0))
-                    .slice(0, 2)
-                    .join("")}
+              <div className="mt-auto flex items-center gap-4 border-t border-line pt-6">
+                <span className="flex h-14 w-24 shrink-0 items-center justify-center rounded-2xl bg-white px-3 py-2 ring-1 ring-line">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={t.logo} alt="" loading="lazy" draggable={false} className="h-full w-full object-contain" />
                 </span>
-                <span className="flex flex-col">
-                  <span className="font-semibold">{t.name}</span>
-                  <span className="text-sm text-muted">{t.role}</span>
-                </span>
+                <span className="text-lg font-semibold tracking-[-0.01em]">{t.name}</span>
               </div>
             </li>
           ))}

@@ -61,10 +61,13 @@ export function Specialities() {
                     alt={s.alt}
                     fill
                     sizes="(min-width: 768px) 70vw, 100vw"
+                    style={s.imagePosition ? { objectPosition: s.imagePosition } : undefined}
                     className={`object-cover transition-all duration-[900ms] ${on ? "scale-100" : "scale-110 brightness-[0.55] grayscale"}`}
                   />
                   <div
-                    className={`absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10 transition-opacity duration-700 ${on ? "opacity-100" : "opacity-80"}`}
+                    className={`absolute inset-0 bg-gradient-to-t transition-opacity duration-700 ${
+                      s.darkOverlay ? "from-ink via-ink/80 to-ink/25" : "from-ink via-ink/50 to-ink/10"
+                    } ${on ? "opacity-100" : "opacity-80"}`}
                     aria-hidden="true"
                   />
 
@@ -102,8 +105,14 @@ export function Specialities() {
                       on ? "right-0 md:max-w-[640px]" : "w-[min(640px,80vw)]"
                     }`}
                   >
-                    <span className="accent text-xl text-brand md:text-2xl">{s.tagline}</span>
-                    <h3 className="text-[clamp(2rem,4vw,3.6rem)] leading-[0.98] font-semibold tracking-[-0.045em]">
+                    <span
+                      className={`accent text-xl text-brand md:text-2xl ${
+                        s.darkOverlay ? "[text-shadow:0_1px_14px_rgba(0,0,0,0.55)]" : ""
+                      }`}
+                    >
+                      {s.tagline}
+                    </span>
+                    <h3 className="heading text-[clamp(1.9rem,3.6vw,3.2rem)] leading-[1] tracking-[-0.04em]">
                       {s.title}
                     </h3>
                     <p className="max-w-[520px] text-[15px] leading-relaxed text-white/75 md:text-base">{s.desc}</p>

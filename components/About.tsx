@@ -28,7 +28,7 @@ export function About() {
             <Reveal>
               <div className="group relative aspect-[4/5] overflow-hidden rounded-[24px] bg-ink shadow-[0_24px_60px_-30px_rgba(18,13,12,0.45)]">
                 <FallbackImage
-                  sources={[about.image, about.imageRemote]}
+                  sources={[about.image]}
                   alt={about.imageAlt}
                   fill
                   sizes="(min-width: 1024px) 30vw, 100vw"
@@ -63,12 +63,22 @@ export function About() {
                       s.wide ? "bg-ink text-white hover:bg-brand" : "bg-white hover:bg-ink hover:text-white"
                     }`}
                   >
-                    <span className="text-[clamp(1.75rem,2.4vw,2.25rem)] leading-none font-semibold tracking-[-0.04em] whitespace-nowrap">
+                    <span
+                      className={`text-[clamp(1.75rem,2.4vw,2.25rem)] leading-none font-semibold tracking-[-0.04em] ${
+                        s.wide ? "whitespace-nowrap" : "text-balance"
+                      }`}
+                    >
                       {s.text ?? (
                         <>
                           {s.prefix}
                           <CountUp from={s.from} to={s.value ?? 0} />
                           <span className="text-brand transition-colors group-hover:text-current">{s.suffix}</span>
+                          {s.after && (
+                            <>
+                              {" "}
+                              <span className="whitespace-nowrap">{s.after}</span>
+                            </>
+                          )}
                         </>
                       )}
                     </span>
@@ -93,12 +103,6 @@ export function About() {
                   sizes="(min-width: 1024px) 30vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute right-4 bottom-4 left-4 rounded-2xl bg-white/90 p-4 backdrop-blur-md">
-                  <p className="text-sm leading-snug text-ink">
-                    <strong className="block font-semibold">Based in Lahore</strong>
-                    Delivering across Pakistan since 2016
-                  </p>
-                </div>
               </div>
             </Reveal>
           </motion.div>
@@ -119,7 +123,7 @@ export function About() {
               </span>
               <span className="text-sm tracking-[0.18em] text-muted uppercase">{about.story.dateLabel}</span>
             </div>
-            <p className="max-w-[640px] text-lg leading-relaxed text-muted md:border-l md:border-line md:pl-14 md:text-xl">
+            <p className="max-w-[640px] text-base leading-relaxed text-muted md:border-l md:border-line md:pl-14">
               {about.story.body}
             </p>
           </div>
